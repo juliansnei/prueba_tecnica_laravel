@@ -4,11 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Entidad;
+use App\Services\EntidadService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+    use App\Traits\ApiResponse;
 
 class EntidadController extends Controller
+
 {
+    use ApiResponse;
+
+
+    public function __construct(private readonly EntidadService $entidadservice)
+    {
+    }
     /**
      * Display a listing of the resource.
      *
@@ -16,8 +25,8 @@ class EntidadController extends Controller
      */
     public function index()
     {
-        $entidades = Entidad::all();
-        return response()->json($entidades, Response::HTTP_OK);
+        $data = $this->entidadservice->getAll();
+        return $this->success($data);
     }
 
     /**
@@ -28,6 +37,7 @@ class EntidadController extends Controller
      */
     public function store(Request $request)
     {
+
         $validatedData = $request->validate([
             
             'nombre' => 'required|string|max:191',
@@ -37,9 +47,8 @@ class EntidadController extends Controller
             'email' => 'nullable|email|max:191',
         ]);
 
-        $entidad = Entidad::create($validatedData);
-        return response()->json($entidad, Response::HTTP_CREATED);
-        
+        $entidad = $this->entidadservice->create($validatedData);
+        return $this->success($entidad, 201);
     }
 
     /**
@@ -50,13 +59,9 @@ class EntidadController extends Controller
      */
     public function show($id)
     {
-        $entidad = Entidad::find($id);
+        $entidad = $this->entidadservice->show($id);
 
-        if (!$entidad) {
-            return response()->json(['error' => 'Entidad no encontrada'], Response::HTTP_NOT_FOUND);
-        }
-
-        return response()->json($entidad, Response::HTTP_OK);
+        return $this->success($entidad, 200);
     }
 
     /**
@@ -68,11 +73,7 @@ class EntidadController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $entidad = Entidad::find($id);
-
-        if (!$entidad) {
-            return response()->json(['error' => 'Entidad no encontrada'], Response::HTTP_NOT_FOUND);
-        }
+       
 
         $validatedData = $request->validate([
             'nombre' => 'sometimes|required|string|max:255',
@@ -80,9 +81,10 @@ class EntidadController extends Controller
             'telefono' => 'nullable|string|max:15',
             'email' => 'nullable|email|max:255',
         ]);
-
-        $entidad->update($validatedData);
-        return response()->json($entidad, Response::HTTP_OK);
+        // llama al service
+     $updated =   $this->entidadservice->update($validatedData,$id);
+     return $this->success($updated);
+        
     }
 
     /**
@@ -93,13 +95,7 @@ class EntidadController extends Controller
      */
     public function destroy($id)
     {
-        $entidad = Entidad::find($id);
-
-        if (!$entidad) {
-            return response()->json(['error' => 'Entidad no encontrada'], Response::HTTP_NOT_FOUND);
-        }
-
-        $entidad->delete();
-        return response()->json(['message' => 'Entidad eliminada correctamente'], Response::HTTP_OK);
+        $entidad = $this->entidadservice->delete($id);
+        return $this->success($entidad, 200, "Registro borrado");
     }
 }
