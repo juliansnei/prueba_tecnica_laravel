@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contactos', function (Blueprint $table) {
-            $table->id(); // id del contacto
-            $table->string('nombre'); // Nombre del contacto
+            $table->id(); 
+            $table->string('nombre'); 
             $table->string('email')->nullable(); // Email (opcional)
             $table->string('telefono')->nullable(); // Teléfono (opcional)
             $table->string('direccion')->nullable(); // Dirección (opcional)

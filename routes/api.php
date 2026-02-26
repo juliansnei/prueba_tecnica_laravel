@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Route;
 */
 Route::apiResource('entidades', EntidadController::class);
 Route::apiResource('contactos', ContactoController::class);
+Route::post('entidades/borrar',[EntidadController::class,'delete']);
+Route::post('contactos/delete', [ContactoController::class, 'delete']);
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });

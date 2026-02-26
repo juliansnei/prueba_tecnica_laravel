@@ -21,7 +21,7 @@ class ContactoService {
     public function show(int $id){
         $contacto = Contacto::find($id);
          if(!$contacto) {
-          throw new EntidadNotFoundException("Entidad no encontrada");  
+          throw new EntidadNotFoundException("Contacto no encontrada");  
          }
          return $contacto;
     }
@@ -29,10 +29,10 @@ class ContactoService {
     public function update(array $data, int $id){
         $contacto = Contacto::find($id);
         if(!$contacto){
-            throw new EntidadNotFoundException("No se encontró la entidad");
+            throw new EntidadNotFoundException("No se encontró el contacto");
         }
         $contacto->update($data);
-        Log::info("entidad devuelta luego de actualizar",[$contacto]);
+        Log::info("Contacto devueltaoluego de actualizar",[$contacto]);
 
         return $contacto;
     }
@@ -40,10 +40,19 @@ class ContactoService {
         $contacto = Contacto::find($id);
 
         if (!$contacto) {
-            throw new EntidadNotFoundException("No se encontro la entidad");
+            throw new EntidadNotFoundException("No se encontro el Contacto");
         }
         $contacto->delete();
 
         return $contacto;
     }
+
+    public function deletes(array $ids){
+    $deleted = Contacto::whereIn('id', $ids)->delete();
+
+    return [
+        'delete_count' => $deleted,
+        'ids_delete' => $ids
+    ];
+}
 }

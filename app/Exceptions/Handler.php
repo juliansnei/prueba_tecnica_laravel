@@ -4,32 +4,51 @@ namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
- use App\Traits\ApiResponse;
+use App\Traits\ApiResponse;
+use App\Exceptions\EntidadNotFoundException;
+use App\Exceptions\ContactoNotFoundException;
+use Illuminate\Validation\ValidationException;
+
 
 class Handler extends ExceptionHandler
-
-
 {
+    use ApiResponse;
 
-use ApiResponse;
-    /**
-     * The list of the inputs that are never flashed to the session on validation exceptions.
-     *
-     * @var array<int, string>
-     */
+ 
     protected $dontFlash = [
         'current_password',
         'password',
         'password_confirmation',
     ];
 
-    /**
-     * Register the exception handling callbacks for the application.
-     */
+   
     public function register(): void
     {
-       $this->renderable(function (EntidadNotFoundException $e, $request) {
-        return $this->error([],404,$e->getMessage());
-    });
+       
+        $this->renderable(function (EntidadNotFoundException $e, $request) {
+            return $this->error(
+                [],
+                404,
+                $e->getMessage()
+            );
+        });
+
+      
+        $this->renderable(function (ContactoNotFoundException $e, $request) {
+            return $this->error(
+                [],
+                404,
+                $e->getMessage()
+            );
+        });
+
+    
+        $this->renderable(function (ValidationException $e, $request) {
+            return $this->error(
+                $e->errors(),  
+                422,
+                "Errores de validación"
+            );
+        });
     }
 }
