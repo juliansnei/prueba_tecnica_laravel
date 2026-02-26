@@ -1,58 +1,124 @@
-**Prueba Técnica Laravel - Garantías Comunitarias**  
+# Backend API – Gestión de Entidades y Contactos
 
-A continuación, se describen las tareas que debes realizar en el framework Laravel para completar esta prueba técnica:  
+API REST desarrollada en Laravel para la gestión de entidades y contactos, implementando arquitectura por servicios, manejo centralizado de excepciones y respuestas estandarizadas.
 
----
+## Tecnologías
 
-### **Tareas a realizar**  
+⚙️ Laravel 10+
 
-1. **Configuración inicial:**  
-   - Instala Laravel localmente en tu entorno de desarrollo.  
-   - Configura las variables de entorno en el archivo `.env` para establecer la conexión a la base de datos.  
+🐘 PHP 8+
 
-2. **Solución de errores:**  
-   - Identifica y corrige los posibles errores que impidan la correcta ejecución del backend.  
+🗄️ MySQL
 
-3. **CRUD de Entidades:**  
-   - Verifica que el CRUD de Entidades funcione correctamente.  
-   - Realiza las correcciones necesarias para garantizar su funcionalidad.  
+🧩 Eloquent ORM
 
-4. **Relaciones de modelos:**  
-   - Define las relaciones entre los modelos `Contactos` y `Entidades`, asegurando que estén correctamente configuradas en los modelos respectivos.  
+🔐 Validaciones con Form Request
 
-5. **CRUD de Contactos:**  
-   - Crea un controlador para `Contactos` con las siguientes validaciones:  
-     - **Entidad existente:** Verifica que la entidad asociada exista en la tabla `entidades` antes de crear o actualizar un contacto.  
-     - **Evitar duplicados:** Asegúrate de que no se repitan el nombre y el email del contacto en la base de datos.  
-   - Implementa todas las operaciones básicas del CRUD (crear, leer, actualizar y eliminar).  
+📦 Arquitectura basada en Services
 
-6. **Migración de Contactos:**  
-   - Crea una migración para agregar un campo `identificacion` obligatorio en la tabla `contactos`.  
-   - Asegúrate de que el campo `identificacion` sea único y obligatorio para la creación y edición de contactos.  
+🎯 Manejo global de excepciones
 
----
+📡 API RESTful
 
-### **Instrucciones de entrega**  
-1. **Rama para cambios:**  
-   - Clonar el repositorio en tu máquina local
-   - Crea una rama en el repositorio siguiendo el formato: **[Tus iniciales]_[Número de identificación]**.
-   - Realiza todos los cambios necesarios en esta rama.
+## Arquitectura
 
-2. **sube los cambios a tu repositorio:**  
-   - Una vez completadas las tareas, sube tus cambios a un repositorio publico en tu cuenta de github.
-   - Envianos un correo con la ruta del repositorio.  
+El proyecto sigue una estructura desacoplada:
 
-3. **Entrega alternativa:**  
-   - Si encuentras dificultades para publicar en tu repositorio, sigue estos pasos:  
-     - Comprime la carpeta del proyecto Laravel.  
-     - Excluye la carpeta `vendor` para reducir el tamaño del archivo.  
-     - Sube el archivo comprimido a una plataforma de almacenamiento en la nube (OneDrive, Google Drive, etc.).  
-     - Comparte el enlace de descarga en un correo dirigido a la persona que te envió esta prueba.  
+Controllers
+Services
+Models
+Exceptions
+Traits (ApiResponse)
+### Services
 
-4. **Formato de entrega por correo:**  
-   - Incluye en el correo una descripción breve del trabajo realizado y cualquier detalle relevante sobre la prueba.  
-   - Si usaste almacenamiento en la nube, proporciona el enlace de descarga al archivo comprimido.  
+Contienen la lógica de negocio.
 
----
+### ApiResponse Trait
 
-Si tienes preguntas o necesitas asistencia técnica durante la ejecución de esta prueba, comunícate con el contacto que te proporcionó esta tarea. ¡Éxito en la prueba! 😊
+Estandariza todas las respuestas JSON:
+
+{
+  "status": "success",
+  "message": "Mensaje descriptivo",
+  "data": {}
+}
+ 
+ ### Excepciones Personalizadas
+
+EntidadNotFoundException
+
+ContactoNotFoundException
+
+Manejadas globalmente en Handler.php.
+
+## Funcionalidades
+### Entidades
+
+Crear entidad
+
+Listar entidades
+
+Ver entidad por ID
+
+Actualizar entidad
+
+Eliminar entidad
+
+Eliminación múltiple
+
+### Contactos
+
+Crear contacto
+
+Listar contactos
+
+Ver contacto por ID
+
+Actualizar contacto
+
+Eliminar contacto
+
+Eliminación múltiple
+
+Relación:
+
+Entidad (1) ---- (N) Contactos
+## Endpoints Principales
+### Entidades
+GET    /api/entidades
+POST   /api/entidades
+GET    /api/entidades/{id}
+PUT    /api/entidades/{id}
+DELETE /api/entidades/{id}
+DELETE /api/entidades/delete (múltiple)
+### Contactos
+GET    /api/contactos
+POST   /api/contactos
+PUT    /api/contactos/{id}
+DELETE /api/contactos/{id}
+DELETE /api/contactos/delete (múltiple)
+## Instalación
+git clone <repo>
+cd proyecto
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+## Buenas Prácticas Implementadas
+
+Separación de responsabilidades
+
+Manejo centralizado de errores
+
+Validaciones robustas
+
+Eliminación segura con whereIn
+
+Respuestas JSON uniformes
+
+Código documentado
+
+## Autor
+
+Julian Alvarez Valencia - Desarrollado como parte de prueba técnica y proyecto de portafolio.
