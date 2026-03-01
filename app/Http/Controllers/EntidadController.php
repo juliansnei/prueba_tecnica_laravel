@@ -71,7 +71,8 @@ class EntidadController extends Controller
     public function update(Request $request, $id)
     {
         $validatedData = $request->validate([
-            'nombre' => 'sometimes|unique:entidades|required|string|max:255', 
+            'nombre' => 'sometimes|required|string|max:255|unique:entidades,nombre,' . $id,
+            'nit' => 'nullable|string|max:255',
             'direccion' => 'nullable|string|max:255',
             'telefono' => 'nullable|string|max:15',
             'email' => 'nullable|email|max:255',
